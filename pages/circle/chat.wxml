@@ -1,0 +1,28 @@
+<view class="chat-page">
+  <!-- 聊天消息区 -->
+  <scroll-view class="chat-body" scroll-y scroll-into-view="{{scrollToView}}">
+    <view class="chat-welcome">
+      <text>—— 欢迎来到{{circle.name}} ——</text>
+    </view>
+
+    <view wx:for="{{messages}}" wx:key="id" id="msg-{{item.id}}"
+          class="msg-row {{item.isSelf ? 'msg-self' : 'msg-other'}}">
+      <image class="msg-avatar avatar-small" src="{{item.avatar}}" mode="aspectFill" wx:if="{{!item.isSelf}}"></image>
+      <view class="msg-bubble">
+        <text class="msg-author" wx:if="{{!item.isSelf}}">{{item.author}}</text>
+        <text class="msg-text">{{item.content}}</text>
+        <text class="msg-time">{{item.time}}</text>
+      </view>
+      <image class="msg-avatar avatar-small" src="{{item.avatar}}" mode="aspectFill" wx:if="{{item.isSelf}}"></image>
+    </view>
+
+    <view class="chat-bottom-anchor"></view>
+  </scroll-view>
+
+  <!-- 输入栏 -->
+  <view class="chat-bar">
+    <input class="chat-input" placeholder="发消息..." value="{{inputText}}"
+           bindinput="onInput" confirm-type="send" bindconfirm="onSend" />
+    <view class="send-btn btn-primary" bindtap="onSend">发送</view>
+  </view>
+</view>

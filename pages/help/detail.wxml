@@ -1,0 +1,39 @@
+<view class="page" wx:if="{{help}}">
+  <view class="container">
+    <view class="card">
+      <view class="help-tags">
+        <view class="tag {{help.type === 'need' ? 'tag-orange' : 'tag-green'}}">
+          {{help.type === 'need' ? '求助' : '帮忙'}}
+        </view>
+        <view class="tag {{help.status === 'open' ? 'tag-blue' : 'tag-red'}}">
+          {{help.status === 'open' ? '进行中' : '已解决'}}
+        </view>
+      </view>
+      <text class="detail-title">{{help.title}}</text>
+      <text class="detail-body">{{help.content}}</text>
+      <view class="detail-meta">
+        <text class="time-text">{{help.author}} · {{help.time}}</text>
+      </view>
+      <view class="btn-outline resolve-btn" wx:if="{{help.status === 'open'}}" bindtap="onMarkResolved">标记已解决</view>
+    </view>
+  </view>
+
+  <view class="section-title" style="padding-left: 30rpx;">回复 ({{help.replies.length}})</view>
+  <view class="container">
+    <view class="card reply-item" wx:for="{{help.replies}}" wx:key="id">
+      <view class="reply-header">
+        <text class="reply-author">{{item.author}}</text>
+        <text class="time-text">{{item.time}}</text>
+      </view>
+      <text class="reply-text">{{item.content}}</text>
+    </view>
+    <view class="empty-state" wx:if="{{help.replies.length === 0}}">
+      <text class="text">暂无回复</text>
+    </view>
+  </view>
+
+  <view class="comment-bar">
+    <input class="comment-input" placeholder="回复..." value="{{replyText}}" bindinput="onInputReply" confirm-type="send" bindconfirm="onSendReply" />
+    <view class="btn-primary send-btn" bindtap="onSendReply">发送</view>
+  </view>
+</view>

@@ -1,0 +1,28 @@
+<view class="container">
+  <view class="card" wx:for="{{activities}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+    <view class="act-card">
+      <view class="act-top">
+        <text class="act-title">{{item.title}}</text>
+        <view class="tag {{item.status === 'recruiting' ? 'tag-green' : 'tag-orange'}}">
+          {{item.status === 'recruiting' ? '报名中' : '已结束'}}
+        </view>
+      </view>
+      <text class="act-desc">{{item.content}}</text>
+      <view class="act-info">
+        <text class="info-item">📅 {{item.time}}</text>
+        <text class="info-item">📍 {{item.location}}</text>
+        <text class="info-item">👥 {{item.joinedPeople}}/{{item.maxPeople}}人</text>
+      </view>
+      <view class="act-progress">
+        <view class="progress-bar" style="width: {{item.joinedPeople / item.maxPeople * 100}}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{activities.length === 0}}">
+    <text class="icon">🎯</text>
+    <text class="text">暂无活动，来发起第一个吧</text>
+  </view>
+
+  <view class="fab" bindtap="goCreate">+</view>
+</view>

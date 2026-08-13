@@ -1,0 +1,92 @@
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="card user-card">
+    <view class="user-header">
+      <button class="avatar-btn" style="margin-left: 0; padding: 0; min-width: 0;" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image class="user-avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+      </button>
+      <view class="user-info">
+        <text class="user-name">{{userInfo.nickname}}</text>
+        <view class="room-badge" wx:if="{{userInfo.roomNumber}}">
+          <text class="room-icon">🏠</text>
+          <text class="room-text">{{userInfo.roomNumber}}</text>
+        </view>
+        <view class="room-badge unverified" wx:else bindtap="toggleEdit">
+          <text class="room-text">点击设置房号</text>
+        </view>
+      </view>
+    </view>
+    <view class="user-actions">
+      <view class="edit-btn" bindtap="toggleEdit">✏️ 编辑资料</view>
+    </view>
+  </view>
+
+  <!-- 编辑表单 -->
+  <view class="card edit-form" wx:if="{{showEdit}}">
+    <view class="form-item">
+      <text class="form-label">昵称</text>
+      <input class="form-input" type="nickname" value="{{nickname}}" bindinput="onInputNickname" bindnicknamereview="onNicknameReview" placeholder="点击获取微信昵称" confirm-type="done" bindconfirm="onInputBlur" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">房号</text>
+      <input class="form-input" value="{{roomNumber}}" bindinput="onInputRoomNumber" placeholder="如：41-5-606" confirm-type="done" bindconfirm="onInputBlur" />
+    </view>
+    <view class="save-btn-wrap">
+      <button class="save-btn" bindtap="saveProfile">保存</button>
+    </view>
+  </view>
+
+  <!-- 数据统计 -->
+  <view class="card stats-grid">
+    <view class="stats-item">
+      <text class="stats-num">{{stats.posts}}</text>
+      <text class="stats-label">帖子</text>
+    </view>
+    <view class="stats-item">
+      <text class="stats-num">{{stats.activities}}</text>
+      <text class="stats-label">活动</text>
+    </view>
+    <view class="stats-item">
+      <text class="stats-num">{{stats.helps}}</text>
+      <text class="stats-label">互助</text>
+    </view>
+    <view class="stats-item">
+      <text class="stats-num">{{stats.circles}}</text>
+      <text class="stats-label">圈子</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="card menu-list">
+    <view class="menu-item" bindtap="toggleEdit">
+      <text class="menu-icon">👤</text>
+      <text class="menu-text">个人信息</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <navigator class="menu-item" url="/pages/notice/notice">
+      <text class="menu-icon">📢</text>
+      <text class="menu-text">公告通知</text>
+      <text class="menu-arrow">></text>
+    </navigator>
+    <navigator class="menu-item" url="/pages/activity/activity">
+      <text class="menu-icon">🎯</text>
+      <text class="menu-text">活动管理</text>
+      <text class="menu-arrow">></text>
+    </navigator>
+    <navigator class="menu-item" url="/pages/help/help">
+      <text class="menu-icon">🤝</text>
+      <text class="menu-text">邻里互助</text>
+      <text class="menu-arrow">></text>
+    </navigator>
+    <view class="menu-item" bindtap="clearData">
+      <text class="menu-icon">🗑️</text>
+      <text class="menu-text">重置数据</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text>璟秀钱城 v1.0.0</text>
+  </view>
+</view>

@@ -1,0 +1,8 @@
+.filter-bar { display: flex; gap: 16rpx; margin-bottom: 20rpx; }
+.filter-tag { font-size: 26rpx; padding: 12rpx 30rpx; border-radius: 30rpx; background: #fff; color: #666; }
+.filter-tag.active { background: #6366f1; color: #fff; }
+.help-top { display: flex; gap: 12rpx; margin-bottom: 12rpx; }
+.help-title { font-size: 30rpx; font-weight: 600; color: #222; display: block; margin-bottom: 8rpx; }
+.help-desc { font-size: 26rpx; color: #666; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.6; }
+.help-bottom { display: flex; justify-content: space-between; margin-top: 16rpx; }
+.reply-count { font-size: 24rpx; color: #6366f1; }

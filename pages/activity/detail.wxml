@@ -1,0 +1,29 @@
+<view class="container" wx:if="{{activity}}">
+  <view class="card">
+    <text class="detail-title">{{activity.title}}</text>
+    <view class="detail-tags">
+      <view class="tag {{activity.status === 'recruiting' ? 'tag-green' : 'tag-orange'}}">
+        {{activity.status === 'recruiting' ? '报名中' : '已结束'}}
+      </view>
+      <text class="time-text">{{activity.author}} 发起</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="info-row"><text class="info-label">📅 时间</text><text class="info-value">{{activity.time}}</text></view>
+    <view class="info-row"><text class="info-label">📍 地点</text><text class="info-value">{{activity.location}}</text></view>
+    <view class="info-row"><text class="info-label">👥 人数</text><text class="info-value">{{activity.joinedPeople}}/{{activity.maxPeople}}人</text></view>
+    <view class="act-progress"><view class="progress-bar" style="width: {{activity.joinedPeople / activity.maxPeople * 100}}%"></view></view>
+  </view>
+
+  <view class="card">
+    <text class="section-title" style="margin-top:0">活动详情</text>
+    <text class="detail-body">{{activity.content}}</text>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="btn-primary join-btn {{joined ? 'joined' : ''}}" bindtap="onJoin">
+      {{joined ? '✓ 已报名' : '立即报名'}}
+    </view>
+  </view>
+</view>

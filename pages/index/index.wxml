@@ -1,0 +1,128 @@
+<view class="container">
+  <!-- 头图欢迎区域 -->
+  <view class="hero-banner">
+    <image class="hero-bg" src="/images/community-hero.jpg" mode="aspectFill"></image>
+    <view class="hero-overlay">
+      <view class="hero-top">
+        <view class="hero-left">
+          <text class="hero-title">璟秀钱城</text>
+          
+        </view>
+        <image class="hero-avatar avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+      </view>
+      <view class="hero-bottom">
+        <text class="welcome-text">你好，邻居{{userInfo.roomNumber ? ' ' + userInfo.roomNumber : ''}}</text>
+        <text class="welcome-sub">欢迎回家</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 公告横幅 -->
+  <view class="notice-banner" bindtap="goNotice" wx:if="{{latestNotices.length > 0}}">
+    <text class="notice-watermark">公告</text>
+    <text class="notice-banner-icon">📢</text>
+    <swiper class="notice-swiper" vertical autoplay circular interval="{{4000}}" duration="{{500}}">
+      <swiper-item wx:for="{{latestNotices}}" wx:key="id" bindtap="goNoticeDetail" data-id="{{item.id}}">
+        <text class="notice-banner-text">{{item.title}}</text>
+      </swiper-item>
+    </swiper>
+    <text class="notice-banner-arrow">></text>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="feature-grid">
+    <view class="feature-item" bindtap="goActivity">
+      <view class="feature-icon icon-activity"></view>
+      <text class="feature-name">活动组织</text>
+    </view>
+    <view class="feature-item" bindtap="goHelp">
+      <view class="feature-icon icon-help"></view>
+      <text class="feature-name">邻里互助</text>
+    </view>
+    <navigator class="feature-item" url="/pages/post/post" open-type="switchTab">
+      <view class="feature-icon icon-post-feature"></view>
+      <text class="feature-name">帖子广场</text>
+    </navigator>
+    <navigator class="feature-item" url="/pages/circle/circle" open-type="switchTab">
+      <view class="feature-icon icon-circle-feature"></view>
+      <text class="feature-name">兴趣圈子</text>
+    </navigator>
+    <navigator class="feature-item" url="/pages/album/album" open-type="switchTab">
+      <view class="feature-icon icon-album-feature"></view>
+      <text class="feature-name">小区相册</text>
+    </navigator>
+  </view>
+
+  <!-- 最新帖子 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">热门讨论</text>
+      <navigator class="section-more" url="/pages/post/post" open-type="switchTab">查看更多 ></navigator>
+    </view>
+    <view class="card" wx:for="{{latestPosts}}" wx:key="id" bindtap="goPostDetail" data-id="{{item.id}}">
+      <view class="post-item">
+        <view class="post-header">
+          <image class="avatar-small" src="{{item.avatar}}" mode="aspectFill"></image>
+          <text class="post-author">{{item.author}}</text>
+          <text class="time-text">{{item.time}}</text>
+        </view>
+        <text class="post-title">{{item.title}}</text>
+        <view class="post-footer">
+          <text class="post-stat">👍 {{item.likes}}</text>
+          <text class="post-stat">💬 {{item.comments.length}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最新活动 -->
+  <view class="section" wx:if="{{latestActivities.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">近期活动</text>
+      <text class="section-more" bindtap="goActivity">查看更多 ></text>
+    </view>
+    <view class="card" wx:for="{{latestActivities}}" wx:key="id" bindtap="goActivityDetail" data-id="{{item.id}}">
+      <view class="activity-item">
+        <text class="activity-title">{{item.title}}</text>
+        <view class="activity-info">
+          <text class="tag tag-blue">📍 {{item.location}}</text>
+          <text class="tag tag-green">👥 {{item.joinedPeople}}/{{item.maxPeople}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最新互助 -->
+  <view class="section" wx:if="{{latestHelps.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">邻里互助</text>
+      <text class="section-more" bindtap="goHelp">查看更多 ></text>
+    </view>
+    <view class="card" wx:for="{{latestHelps}}" wx:key="id" bindtap="goHelpDetail" data-id="{{item.id}}">
+      <view class="help-item">
+        <view class="tag {{item.type === 'need' ? 'tag-orange' : 'tag-green'}}">
+          {{item.type === 'need' ? '求助' : '帮忙'}}
+        </view>
+        <text class="help-title">{{item.title}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 小区相册 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">小区相册</text>
+      <navigator class="section-more" url="/pages/album/album" open-type="switchTab">查看更多 ></navigator>
+    </view>
+    <view class="album-preview" wx:if="{{latestPhotos.length > 0}}">
+      <view class="album-item" wx:for="{{latestPhotos}}" wx:key="id">
+        <image class="album-img" src="{{item.url}}" mode="aspectFill" bindtap="previewAlbumImage" data-src="{{item.url}}"></image>
+        <text class="album-category">{{item.category}}</text>
+      </view>
+    </view>
+    <navigator class="album-empty card" url="/pages/album/album" open-type="switchTab">
+      <text class="album-empty-icon">📷</text>
+      <text class="album-empty-text">还没有照片，点击上传第一张</text>
+    </navigator>
+  </view>
+</view>

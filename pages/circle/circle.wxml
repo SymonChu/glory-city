@@ -1,0 +1,38 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="🔍 搜索圈子..." value="{{searchKey}}" bindinput="onSearch" />
+  </view>
+
+  <!-- 我的圈子 -->
+  <view class="section" wx:if="{{joinedCircles.length > 0}}">
+    <text class="section-title">我加入的圈子</text>
+    <scroll-view scroll-x class="joined-scroll">
+      <view class="joined-item" wx:for="{{circles}}" wx:key="id"
+              wx:if="{{joinedCircles.indexOf(item.id) >= 0}}"
+              bindtap="goDetail" data-id="{{item.id}}">
+        <text class="circle-icon">{{item.icon}}</text>
+        <text class="circle-name">{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 全部圈子 -->
+  <text class="section-title">发现圈子</text>
+  <view class="circle-grid">
+    <view class="circle-card" wx:for="{{circles}}" wx:key="id"
+          wx:if="{{!searchKey || item.name.indexOf(searchKey) >= 0 || item.desc.indexOf(searchKey) >= 0}}">
+      <view class="card-inner" bindtap="goDetail" data-id="{{item.id}}">
+        <image class="circle-bg" src="{{item.img}}" mode="aspectFill"></image>
+        <view class="circle-overlay">
+          <text class="circle-name-lg">{{item.name}}</text>
+          <text class="circle-members">{{item.members}}人</text>
+        </view>
+      </view>
+      <view class="join-btn {{joinedCircles.indexOf(item.id) >= 0 ? 'joined' : ''}}"
+            catchtap="onJoin" data-id="{{item.id}}">
+        {{joinedCircles.indexOf(item.id) >= 0 ? '✓ 已加入' : '+ 加入'}}
+      </view>
+    </view>
+  </view>
+</view>

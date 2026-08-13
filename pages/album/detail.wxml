@@ -1,0 +1,86 @@
+<view class="container">
+  <!-- 相册信息 -->
+  <view class="album-header">
+    <text class="album-title">{{album.category}}</text>
+    <text class="album-info">共 {{album.images.length}} 张照片</text>
+  </view>
+
+  <!-- 上传按钮 -->
+  <view class="upload-section" bindtap="uploadPhoto">
+    <text class="upload-icon">📷</text>
+    <text class="upload-text">上传照片</text>
+  </view>
+
+  <!-- 照片墙 -->
+  <view class="photo-grid" wx:if="{{album.images.length > 0}}">
+    <view class="photo-item" wx:for="{{album.images}}" wx:key="id" 
+          bindtap="showPhotoDetail" data-index="{{index}}" bindlongpress="deletePhoto" data-id="{{item.id}}">
+      <image class="photo-img" src="{{item.url}}" mode="aspectFill"></image>
+      <view class="photo-stats">
+        <text class="stat-item">❤️ {{item.likes || 0}}</text>
+        <text class="stat-item">💬 {{(item.comments && item.comments.length) || 0}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">📸</text>
+    <text class="empty-text">还没有照片</text>
+    <text class="empty-hint">点击上方按钮上传第一张照片吧！</text>
+  </view>
+
+  <!-- 照片详情弹窗 -->
+  <view class="photo-modal" wx:if="{{showDetail}}" catchtouchmove="preventMove">
+    <view class="modal-mask" bindtap="closePhotoDetail"></view>
+    <view class="modal-content">
+      <!-- 图片 -->
+      <swiper class="photo-swiper" current="{{currentIndex}}" bindchange="onSwiperChange">
+        <swiper-item wx:for="{{album.images}}" wx:key="id">
+          <image class="modal-image" src="{{item.url}}" mode="aspectFit" bindtap="previewImage" data-src="{{item.url}}"></image>
+        </swiper-item>
+      </swiper>
+
+      <!-- 照片信息 -->
+      <view class="photo-info-section">
+        <view class="photo-author">
+          <image class="author-avatar avatar" src="{{currentPhoto.avatar}}" mode="aspectFill"></image>
+          <text class="author-name">{{currentPhoto.author}}</text>
+          <text class="photo-time">{{currentPhoto.time}}</text>
+        </view>
+        
+        <!-- 点赞和评论按钮 -->
+        <view class="action-bar">
+          <view class="action-btn {{currentPhoto.liked ? 'liked' : ''}}" bindtap="toggleLike">
+            <text>{{currentPhoto.liked ? '❤️' : '🤍'}} {{currentPhoto.likes || 0}}</text>
+          </view>
+          <view class="action-btn" bindtap="focusComment">
+            <text>💬 {{(currentPhoto.comments && currentPhoto.comments.length) || 0}}</text>
+          </view>
+          <view class="action-btn" bindtap="previewImage" data-src="{{currentPhoto.url}}">
+            <text>🔍 查看原图</text>
+          </view>
+        </view>
+
+        <!-- 评论列表 -->
+        <scroll-view class="comment-list" scroll-y>
+          <view class="comment-item" wx:for="{{currentPhoto.comments}}" wx:key="id">
+            <text class="comment-author">{{item.author}}：</text>
+            <text class="comment-text">{{item.content}}</text>
+          </view>
+          <view class="comment-empty" wx:if="{{!currentPhoto.comments || currentPhoto.comments.length === 0}}">
+            <text>暂无评论，快来抢沙发吧！</text>
+          </view>
+        </scroll-view>
+
+        <!-- 评论输入 -->
+        <view class="comment-input-bar">
+          <input class="comment-input" placeholder="说点什么..." value="{{commentText}}" 
+                 bindinput="onCommentInput" bindconfirm="submitComment" 
+                 focus="{{commentFocus}}" adjust-position="{{true}}" />
+          <view class="send-btn" bindtap="submitComment">发送</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

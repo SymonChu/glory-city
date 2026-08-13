@@ -1,0 +1,29 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索相册" value="{{searchKey}}" bindinput="onSearch" />
+  </view>
+
+  <!-- 相册网格 -->
+  <view class="album-grid">
+    <view class="album-card" wx:for="{{albums}}" wx:key="id"
+          wx:if="{{!searchKey || item.category.indexOf(searchKey) >= 0}}">
+      <view class="card-inner" bindtap="goDetail" data-id="{{item.id}}">
+        <image class="album-bg" src="{{item.cover || '/images/community-hero.jpg'}}" mode="aspectFill"></image>
+        <view class="album-overlay">
+          <text class="album-name">{{item.category}}</text>
+          <text class="album-count">{{item.images.length}} 张照片</text>
+        </view>
+      </view>
+      <view class="upload-btn" catchtap="uploadPhoto" data-category="{{item.category}}">
+        + 上传照片
+      </view>
+    </view>
+  </view>
+
+  <!-- 新建相册 -->
+  <view class="add-album" bindtap="addAlbum">
+    <text class="add-icon">+</text>
+    <text class="add-text">新建相册分类</text>
+  </view>
+</view>

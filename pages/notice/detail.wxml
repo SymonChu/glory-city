@@ -1,0 +1,15 @@
+<view class="container" wx:if="{{notice}}">
+  <view class="card">
+    <view class="detail-header">
+      <text class="detail-title">{{notice.title}}</text>
+      <view class="detail-meta">
+        <text class="tag tag-blue">{{notice.author}}</text>
+        <text class="time-text">{{notice.time}}</text>
+      </view>
+    </view>
+    <view class="divider"></view>
+    <view class="detail-content">
+      <text>{{notice.content}}</text>
+    </view>
+  </view>
+</view>

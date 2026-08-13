@@ -1,0 +1,35 @@
+<view class="container">
+  <view class="card">
+    <view class="form-item">
+      <text class="form-label">活动标题</text>
+      <input class="form-input" placeholder="如：周末篮球友谊赛" value="{{title}}" bindinput="onInput" data-field="title" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">活动详情</text>
+      <textarea class="form-textarea" placeholder="描述活动内容..." value="{{content}}" bindinput="onInput" data-field="content" auto-height />
+    </view>
+    <view class="form-item">
+      <text class="form-label">活动地点</text>
+      <input class="form-input" placeholder="如：小区篮球场" value="{{location}}" bindinput="onInput" data-field="location" />
+    </view>
+    <view class="form-row">
+      <view class="form-item half">
+        <text class="form-label">日期</text>
+        <picker mode="date" value="{{date}}" bindchange="onDateChange">
+          <view class="form-picker">📅 {{date}}</view>
+        </picker>
+      </view>
+      <view class="form-item half">
+        <text class="form-label">时间</text>
+        <picker mode="time" value="{{time}}" bindchange="onTimeChange">
+          <view class="form-picker">⏰ {{time}}</view>
+        </picker>
+      </view>
+    </view>
+    <view class="form-item">
+      <text class="form-label">最大人数</text>
+      <input class="form-input" type="number" placeholder="20" value="{{maxPeople}}" bindinput="onInput" data-field="maxPeople" />
+    </view>
+  </view>
+  <view class="btn-primary submit-btn" bindtap="onSubmit">发布活动</view>
+</view>

@@ -1,0 +1,8 @@
+.form-item { margin-bottom: 30rpx; }
+.form-label { font-size: 28rpx; color: #333; font-weight: 500; display: block; margin-bottom: 12rpx; }
+.form-input { background: #f8f8f8; border-radius: 12rpx; padding: 20rpx; font-size: 28rpx; }
+.form-textarea { background: #f8f8f8; border-radius: 12rpx; padding: 20rpx; font-size: 28rpx; width: 100%; min-height: 200rpx; }
+.form-row { display: flex; gap: 20rpx; }
+.form-item.half { flex: 1; }
+.form-picker { background: #f8f8f8; border-radius: 12rpx; padding: 20rpx; font-size: 28rpx; }
+.submit-btn { margin-top: 20rpx; width: 100%; padding: 24rpx; font-size: 32rpx; border-radius: 12rpx; }

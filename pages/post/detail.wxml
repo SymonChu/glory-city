@@ -1,0 +1,47 @@
+<view class="page" wx:if="{{post}}">
+  <!-- 帖子内容 -->
+  <view class="container">
+    <view class="card">
+      <view class="post-header">
+        <image class="avatar-small" src="{{post.avatar}}" mode="aspectFill"></image>
+        <view class="author-info">
+          <text class="author-name">{{post.author}}</text>
+          <text class="time-text">{{post.time}}</text>
+        </view>
+      </view>
+      <text class="post-title">{{post.title}}</text>
+      <text class="post-body">{{post.content}}</text>
+
+      <view class="post-actions">
+        <view class="action-item" bindtap="onLike">
+          <text>👍 {{post.likes}}</text>
+        </view>
+        <view class="action-item">
+          <text>💬 {{post.comments.length}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评论区 -->
+  <view class="section-title" style="padding-left: 30rpx;">评论 ({{post.comments.length}})</view>
+  <view class="container">
+    <view class="card comment-item" wx:for="{{post.comments}}" wx:key="id">
+      <view class="comment-header">
+        <text class="comment-author">{{item.author}}</text>
+        <text class="time-text">{{item.time}}</text>
+      </view>
+      <text class="comment-text">{{item.content}}</text>
+    </view>
+
+    <view class="empty-state" wx:if="{{post.comments.length === 0}}">
+      <text class="text">暂无评论，来抢沙发吧</text>
+    </view>
+  </view>
+
+  <!-- 底部评论输入 -->
+  <view class="comment-bar">
+    <input class="comment-input" placeholder="写评论..." value="{{commentText}}" bindinput="onInputComment" confirm-type="send" bindconfirm="onSendComment" />
+    <view class="btn-primary send-btn" bindtap="onSendComment">发送</view>
+  </view>
+</view>

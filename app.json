@@ -1,0 +1,71 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/post/post",
+    "pages/post/detail",
+    "pages/post/create",
+    "pages/circle/circle",
+    "pages/circle/detail",
+    "pages/circle/chat",
+    "pages/mine/mine",
+    "pages/notice/notice",
+    "pages/notice/detail",
+    "pages/activity/activity",
+    "pages/activity/detail",
+    "pages/activity/create",
+    "pages/help/help",
+    "pages/help/detail",
+    "pages/help/create",
+    "pages/album/album",
+    "pages/album/detail"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#f8f6f1",
+    "navigationBarTitleText": "璟秀钱城",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f4f0",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#999999",
+    "selectedColor": "#c9a86c",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/post/post",
+        "text": "广场",
+        "iconPath": "images/tab-post.png",
+        "selectedIconPath": "images/tab-post-active.png"
+      },
+      {
+        "pagePath": "pages/album/album",
+        "text": "相册",
+        "iconPath": "images/tab-circle.png",
+        "selectedIconPath": "images/tab-circle-active.png"
+      },
+      {
+        "pagePath": "pages/circle/circle",
+        "text": "圈子",
+        "iconPath": "images/tab-post.png",
+        "selectedIconPath": "images/tab-post-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tab-mine.png",
+        "selectedIconPath": "images/tab-mine-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

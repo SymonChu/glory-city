@@ -1,0 +1,25 @@
+.detail-header {
+  margin-bottom: 10rpx;
+}
+
+.detail-title {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #222;
+  display: block;
+  margin-bottom: 20rpx;
+  line-height: 1.4;
+}
+
+.detail-meta {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.detail-content {
+  font-size: 30rpx;
+  color: #444;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}

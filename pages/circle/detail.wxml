@@ -1,0 +1,15 @@
+<view class="container" wx:if="{{circle}}">
+  <!-- 圈子信息 -->
+  <view class="card circle-header-card">
+    <text class="big-icon">{{circle.icon}}</text>
+    <text class="circle-name">{{circle.name}}</text>
+    <text class="circle-desc">{{circle.desc}}</text>
+    <text class="member-count">👥 {{circle.members}}位成员</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="btn-primary action-btn" bindtap="goChat">💬 进入聊天</view>
+  <view class="btn-outline action-btn" bindtap="onJoin">
+    {{isJoined ? '退出圈子' : '加入圈子'}}
+  </view>
+</view>

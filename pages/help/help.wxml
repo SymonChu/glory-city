@@ -1,0 +1,35 @@
+<view class="container">
+  <!-- 筛选标签 -->
+  <view class="filter-bar">
+    <view class="filter-tag {{filter === 'all' ? 'active' : ''}}" bindtap="filterType" data-type="all">全部</view>
+    <view class="filter-tag {{filter === 'need' ? 'active' : ''}}" bindtap="filterType" data-type="need">求助</view>
+    <view class="filter-tag {{filter === 'offer' ? 'active' : ''}}" bindtap="filterType" data-type="offer">帮忙</view>
+  </view>
+
+  <view class="card" wx:for="{{helps}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}"
+        wx:if="{{filter === 'all' || filter === item.type}}">
+    <view class="help-card">
+      <view class="help-top">
+        <view class="tag {{item.type === 'need' ? 'tag-orange' : 'tag-green'}}">
+          {{item.type === 'need' ? '求助' : '帮忙'}}
+        </view>
+        <view class="tag {{item.status === 'open' ? 'tag-blue' : 'tag-red'}}">
+          {{item.status === 'open' ? '进行中' : '已解决'}}
+        </view>
+      </view>
+      <text class="help-title">{{item.title}}</text>
+      <text class="help-desc">{{item.content}}</text>
+      <view class="help-bottom">
+        <text class="time-text">{{item.author}} · {{item.time}}</text>
+        <text class="reply-count">💬 {{item.replies.length}}条回复</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{helps.length === 0}}">
+    <text class="icon">🤝</text>
+    <text class="text">暂无互助信息</text>
+  </view>
+
+  <view class="fab" bindtap="goCreate">+</view>
+</view>

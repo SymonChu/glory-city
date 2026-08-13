@@ -1,0 +1,44 @@
+<view class="container">
+  <view class="card post-card" wx:for="{{posts}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+    <!-- 作者信息 -->
+    <view class="post-header">
+      <image class="avatar-small" src="{{item.avatar}}" mode="aspectFill"></image>
+      <view class="author-info">
+        <text class="author-name">{{item.author}}</text>
+        <text class="time-text">{{item.time}}</text>
+      </view>
+    </view>
+
+    <!-- 帖子内容 -->
+    <text class="post-title">{{item.title}}</text>
+    <text class="post-content">{{item.content}}</text>
+
+    <!-- 图片 -->
+    <view class="post-images" wx:if="{{item.images && item.images.length > 0}}">
+      <image wx:for="{{item.images}}" wx:for-item="img" wx:key="*this"
+             src="{{img}}" mode="aspectFill" class="post-img"></image>
+    </view>
+
+    <!-- 底部操作 -->
+    <view class="post-actions">
+      <view class="action-item" catchtap="onLike" data-id="{{item.id}}">
+        <text>👍 {{item.likes}}</text>
+      </view>
+      <view class="action-item">
+        <text>💬 {{item.comments.length}}</text>
+      </view>
+      <view class="action-item">
+        <text>📤 分享</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{posts.length === 0}}">
+    <text class="icon">💬</text>
+    <text class="text">还没有帖子，来发第一帖吧</text>
+  </view>
+
+  <!-- 发帖按钮 -->
+  <view class="fab" bindtap="goCreate">+</view>
+</view>

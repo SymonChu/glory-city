@@ -1,0 +1,13 @@
+.page { padding-bottom: 120rpx; }
+.help-tags { display: flex; gap: 12rpx; margin-bottom: 16rpx; }
+.detail-title { font-size: 36rpx; font-weight: 700; color: #222; display: block; margin-bottom: 16rpx; }
+.detail-body { font-size: 30rpx; color: #444; line-height: 1.8; white-space: pre-wrap; display: block; }
+.detail-meta { margin-top: 20rpx; }
+.resolve-btn { margin-top: 24rpx; display: block; text-align: center; }
+.reply-item { padding: 20rpx 30rpx; }
+.reply-header { display: flex; justify-content: space-between; margin-bottom: 8rpx; }
+.reply-author { font-size: 26rpx; color: #6366f1; font-weight: 500; }
+.reply-text { font-size: 28rpx; color: #444; line-height: 1.6; }
+.comment-bar { position: fixed; bottom: 0; left: 0; right: 0; display: flex; align-items: center; padding: 16rpx 24rpx; background: #fff; border-top: 1rpx solid #eee; gap: 16rpx; z-index: 100; }
+.comment-input { flex: 1; background: #f5f5f5; border-radius: 36rpx; padding: 16rpx 24rpx; font-size: 28rpx; }
+.send-btn { padding: 16rpx 30rpx; font-size: 26rpx; border-radius: 36rpx; }

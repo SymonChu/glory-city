@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="card">
+    <text class="form-label">类型</text>
+    <view class="type-switch">
+      <view class="type-btn {{type === 'need' ? 'active' : ''}}" bindtap="switchType" data-type="need">🙋 我需要帮助</view>
+      <view class="type-btn {{type === 'offer' ? 'active' : ''}}" bindtap="switchType" data-type="offer">🤚 我可以帮忙</view>
+    </view>
+  </view>
+  <view class="card">
+    <view class="form-item">
+      <text class="form-label">标题</text>
+      <input class="form-input" placeholder="简述你的需求" value="{{title}}" bindinput="onInput" data-field="title" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">详情</text>
+      <textarea class="form-textarea" placeholder="详细描述..." value="{{content}}" bindinput="onInput" data-field="content" auto-height />
+    </view>
+  </view>
+  <view class="btn-primary submit-btn" bindtap="onSubmit">发布</view>
+</view>
